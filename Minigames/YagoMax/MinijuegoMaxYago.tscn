@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bjjpj8yje187a"]
+
+[ext_resource type="Script" uid="uid://kyaw3gahffmd" path="res://Minigames/YagoMax/minijuego_max_yago.gd" id="1_gmbbq"]
+
+[node name="MinijuegoMaxYago" type="Node" unique_id=380643622]
+script = ExtResource("1_gmbbq")
