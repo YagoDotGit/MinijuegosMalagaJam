@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://bjjpj8yje187a"]
 
-[ext_resource type="Script" uid="uid://kyaw3gahffmd" path="res://Minigames/YagoMax/minijuego_max_yago.gd" id="1_gmbbq"]
+[ext_resource type="Script" uid="uid://kyaw3gahffmd" path="res://Minigames/YagoMax/Scripts/minijuego_max_yago.gd" id="1_gmbbq"]
 [ext_resource type="Script" uid="uid://drgtpugs7dwxs" path="res://Scripts/Minigames/MinigameData.gd" id="2_o6ni8"]
 [ext_resource type="Script" uid="uid://c5xyfmsqck5rg" path="res://Minigames/YagoMax/Scripts/fart_score_labels.gd" id="3_45ass"]
 [ext_resource type="Texture2D" uid="uid://cpdei0c4gficn" path="res://Sprites/GenericButton.png" id="4_hsewr"]
+[ext_resource type="PackedScene" uid="uid://crbsj1ulf4gkx" path="res://Minigames/YagoMax/Scenes/GachasPlayer.tscn" id="5_64dwl"]
 
 [sub_resource type="Resource" id="Resource_gmbbq"]
 script = ExtResource("2_o6ni8")
@@ -15,14 +16,14 @@ minigameData = SubResource("Resource_gmbbq")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1051418227]
 
-[node name="FartScoreLabels" type="Control" parent="CanvasLayer" unique_id=1574329948]
+[node name="Players" type="Control" parent="CanvasLayer" unique_id=1574329948]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("3_45ass")
 
-[node name="player1" type="Label" parent="CanvasLayer/FartScoreLabels" unique_id=105285340]
+[node name="player1" type="Label" parent="CanvasLayer/Players" unique_id=105285340]
 layout_mode = 0
 offset_left = 179.0
 offset_top = 720.0
@@ -31,7 +32,7 @@ offset_bottom = 856.0
 theme_override_font_sizes/font_size = 77
 text = "0"
 
-[node name="player2" type="Label" parent="CanvasLayer/FartScoreLabels" unique_id=1415939418]
+[node name="player2" type="Label" parent="CanvasLayer/Players" unique_id=1415939418]
 layout_mode = 0
 offset_left = 558.0
 offset_top = 713.0
@@ -40,7 +41,7 @@ offset_bottom = 849.0
 theme_override_font_sizes/font_size = 77
 text = "0"
 
-[node name="player3" type="Label" parent="CanvasLayer/FartScoreLabels" unique_id=548510755]
+[node name="player3" type="Label" parent="CanvasLayer/Players" unique_id=548510755]
 layout_mode = 0
 offset_left = 991.0
 offset_top = 724.0
@@ -49,7 +50,7 @@ offset_bottom = 860.0
 theme_override_font_sizes/font_size = 77
 text = "0"
 
-[node name="player4" type="Label" parent="CanvasLayer/FartScoreLabels" unique_id=1253183938]
+[node name="player4" type="Label" parent="CanvasLayer/Players" unique_id=1253183938]
 layout_mode = 0
 offset_left = 1397.0
 offset_top = 729.0
@@ -58,28 +59,31 @@ offset_bottom = 865.0
 theme_override_font_sizes/font_size = 77
 text = "0"
 
-[node name="Sprite1" type="Sprite2D" parent="CanvasLayer/FartScoreLabels" unique_id=1166195312]
+[node name="Sprite1" type="Sprite2D" parent="CanvasLayer/Players" unique_id=1166195312]
 modulate = Color(0.8156863, 0.28235295, 0.3372549, 1)
 position = Vector2(202.99998, 937.99994)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("4_hsewr")
 
-[node name="Sprite2" type="Sprite2D" parent="CanvasLayer/FartScoreLabels" unique_id=733318940]
+[node name="Sprite2" type="Sprite2D" parent="CanvasLayer/Players" unique_id=733318940]
 modulate = Color(0.16078432, 0.41568628, 0.76862746, 1)
 position = Vector2(570, 935)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("4_hsewr")
 
-[node name="Sprite3" type="Sprite2D" parent="CanvasLayer/FartScoreLabels" unique_id=339613622]
+[node name="Sprite3" type="Sprite2D" parent="CanvasLayer/Players" unique_id=339613622]
 modulate = Color(0.3254902, 0.654902, 0.29803923, 1)
 position = Vector2(1004, 935)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("4_hsewr")
 
-[node name="Sprite4" type="Sprite2D" parent="CanvasLayer/FartScoreLabels" unique_id=1698366872]
+[node name="Sprite4" type="Sprite2D" parent="CanvasLayer/Players" unique_id=1698366872]
 modulate = Color(0.6745098, 0.65882355, 0.27450982, 1)
 position = Vector2(1429, 949)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("4_hsewr")
 
-[connection signal="update_fart_score" from="." to="CanvasLayer/FartScoreLabels" method="_on_minijuego_max_yago_update_fart_score"]
+[node name="GachasPlayer" parent="CanvasLayer" unique_id=1754842317 instance=ExtResource("5_64dwl")]
+color = Color(0.8156863, 0.28235295, 0.3372549, 1)
+
+[connection signal="update_fart_score" from="." to="CanvasLayer/Players" method="_on_minijuego_max_yago_update_fart_score"]
