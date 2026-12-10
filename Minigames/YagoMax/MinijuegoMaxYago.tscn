@@ -1,6 +1,60 @@
 [gd_scene format=3 uid="uid://bjjpj8yje187a"]
 
 [ext_resource type="Script" uid="uid://kyaw3gahffmd" path="res://Minigames/YagoMax/minijuego_max_yago.gd" id="1_gmbbq"]
+[ext_resource type="Script" uid="uid://drgtpugs7dwxs" path="res://Scripts/Minigames/MinigameData.gd" id="2_o6ni8"]
+[ext_resource type="Script" uid="uid://c5xyfmsqck5rg" path="res://Minigames/YagoMax/Scripts/fart_score_labels.gd" id="3_45ass"]
+
+[sub_resource type="Resource" id="Resource_gmbbq"]
+script = ExtResource("2_o6ni8")
+metadata/_custom_type_script = "uid://drgtpugs7dwxs"
 
 [node name="MinijuegoMaxYago" type="Node" unique_id=380643622]
 script = ExtResource("1_gmbbq")
+minigameData = SubResource("Resource_gmbbq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1051418227]
+
+[node name="FartScoreLabels" type="Control" parent="CanvasLayer" unique_id=1574329948]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_45ass")
+
+[node name="player1" type="Label" parent="CanvasLayer/FartScoreLabels" unique_id=105285340]
+layout_mode = 0
+offset_left = 179.0
+offset_top = 720.0
+offset_right = 674.0
+offset_bottom = 856.0
+theme_override_font_sizes/font_size = 77
+text = "0"
+
+[node name="player2" type="Label" parent="CanvasLayer/FartScoreLabels" unique_id=1415939418]
+layout_mode = 0
+offset_left = 558.0
+offset_top = 713.0
+offset_right = 1053.0
+offset_bottom = 849.0
+theme_override_font_sizes/font_size = 77
+text = "0"
+
+[node name="player3" type="Label" parent="CanvasLayer/FartScoreLabels" unique_id=548510755]
+layout_mode = 0
+offset_left = 991.0
+offset_top = 724.0
+offset_right = 1486.0
+offset_bottom = 860.0
+theme_override_font_sizes/font_size = 77
+text = "0"
+
+[node name="player4" type="Label" parent="CanvasLayer/FartScoreLabels" unique_id=1253183938]
+layout_mode = 0
+offset_left = 1397.0
+offset_top = 729.0
+offset_right = 1892.0
+offset_bottom = 865.0
+theme_override_font_sizes/font_size = 77
+text = "0"
+
+[connection signal="update_fart_score" from="." to="CanvasLayer/FartScoreLabels" method="_on_minijuego_max_yago_update_fart_score"]
