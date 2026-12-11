@@ -6,7 +6,7 @@ var game_started: bool = false
 
 # Score
 var players_fart_score: Array[int] = [0, 0, 0, 0]
-var players_instant_score: Array[int] = [0, 0, 0, 0]
+var players_instant_score: Array[float] = [0.0, 0.0, 0.0, 0.0]
 signal update_fart_score(playerId: int, fart_score: int)
 
 @onready var players_manager: PlayersManager = $CanvasLayer/PlayersManager
@@ -30,23 +30,23 @@ func OnPlayerPressed(playerId: int) -> void:
 func OnPlayerReleased(playerId: int) -> void:
 	print("[INFO] player %s released" % [playerId])
 	players_manager.player_stop_farting(playerId)
-	players_fart_score[playerId] += players_instant_score[playerId]
-	players_instant_score[playerId] = 0
+	players_fart_score[playerId] += int(players_instant_score[playerId])
+	players_instant_score[playerId] = 0.0
 	update_fart_score.emit(playerId, players_fart_score[playerId])
 
 func check_someone_pressed(input: Array[bool]) -> bool:
 	return input[0] || input[1] || input[2] || input[3]
 
-func add_current_frame_score(input: Array[bool]) -> void:
+func add_current_frame_score(delta: float, input: Array[bool]) -> void:
 	for i in range(4):
-		players_instant_score[i] += int(input[i])
+		players_instant_score[i] += int(input[i]) * delta
 
 func _process(delta: float) -> void:
 	if !game_started: return
 	
 	input = InputController.playerButtonIsBeingPressed
 	if check_someone_pressed(input):
-		add_current_frame_score(input)
+		add_current_frame_score(delta, input)
 		for i in range(4):
 			if input[i]:
 				players_manager.player_farting(i)
