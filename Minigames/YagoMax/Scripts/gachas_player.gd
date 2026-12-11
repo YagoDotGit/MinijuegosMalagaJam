@@ -25,6 +25,10 @@ var score: int = 0:
 		color = new_color
 		if sprite: sprite.modulate = color
 
+func _ready() -> void:
+	color = color
+	score = 0
+
 func initialize(is_player_active: bool) -> void:
 	is_active = is_player_active
 	self.visible = is_player_active

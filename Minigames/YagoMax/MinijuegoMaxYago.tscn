@@ -24,32 +24,32 @@ script = ExtResource("3_45ass")
 
 [node name="Player1" parent="CanvasLayer/PlayersManager" unique_id=1754842317 instance=ExtResource("5_64dwl")]
 layout_mode = 0
-offset_left = 200.0
-offset_top = 625.0
-offset_right = 200.0
-offset_bottom = 625.0
+offset_left = 280.0
+offset_top = 676.0
+offset_right = 280.0
+offset_bottom = 676.0
 color = Color(0.8156863, 0.28235295, 0.3372549, 1)
 
 [node name="Player2" parent="CanvasLayer/PlayersManager" unique_id=1014521436 instance=ExtResource("5_64dwl")]
 layout_mode = 0
-offset_left = 561.0
-offset_top = 638.0
-offset_right = 561.0
-offset_bottom = 638.0
+offset_left = 563.0
+offset_top = 711.0
+offset_right = 563.0
+offset_bottom = 711.0
 color = Color(0.16078432, 0.41568628, 0.76862746, 1)
 
 [node name="Player3" parent="CanvasLayer/PlayersManager" unique_id=2038213031 instance=ExtResource("5_64dwl")]
 layout_mode = 0
-offset_left = 986.0
-offset_top = 573.0
-offset_right = 986.0
-offset_bottom = 573.0
+offset_left = 1044.0
+offset_top = 717.0
+offset_right = 1044.0
+offset_bottom = 717.0
 color = Color(0.3254902, 0.654902, 0.29803923, 1)
 
 [node name="Player4" parent="CanvasLayer/PlayersManager" unique_id=247614621 instance=ExtResource("5_64dwl")]
 layout_mode = 0
-offset_left = 1418.0
-offset_top = 582.0
-offset_right = 1418.0
-offset_bottom = 582.0
+offset_left = 1329.0
+offset_top = 660.0
+offset_right = 1329.0
+offset_bottom = 660.0
 color = Color(0.6745098, 0.65882355, 0.27450982, 1)
