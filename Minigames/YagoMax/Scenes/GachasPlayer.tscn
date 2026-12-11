@@ -7,7 +7,6 @@
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_8jswk")
-text = null
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=318338853]
 modulate = Color(0.8156863, 0.28235295, 0.3372549, 1)
@@ -23,3 +22,7 @@ offset_bottom = 23.0
 theme_override_font_sizes/font_size = 37
 text = "asd"
 horizontal_alignment = 1
+
+[node name="TimerFarting" type="Timer" parent="." unique_id=1432174506]
+wait_time = 100.0
+one_shot = true

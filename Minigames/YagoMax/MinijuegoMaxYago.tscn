@@ -29,7 +29,6 @@ offset_top = 625.0
 offset_right = 200.0
 offset_bottom = 625.0
 color = Color(0.8156863, 0.28235295, 0.3372549, 1)
-text = "0"
 
 [node name="Player2" parent="CanvasLayer/PlayersManager" unique_id=1014521436 instance=ExtResource("5_64dwl")]
 layout_mode = 0
@@ -38,7 +37,6 @@ offset_top = 638.0
 offset_right = 561.0
 offset_bottom = 638.0
 color = Color(0.16078432, 0.41568628, 0.76862746, 1)
-text = "0"
 
 [node name="Player3" parent="CanvasLayer/PlayersManager" unique_id=2038213031 instance=ExtResource("5_64dwl")]
 layout_mode = 0
@@ -47,7 +45,6 @@ offset_top = 573.0
 offset_right = 986.0
 offset_bottom = 573.0
 color = Color(0.3254902, 0.654902, 0.29803923, 1)
-text = "0"
 
 [node name="Player4" parent="CanvasLayer/PlayersManager" unique_id=247614621 instance=ExtResource("5_64dwl")]
 layout_mode = 0
@@ -56,6 +53,3 @@ offset_top = 582.0
 offset_right = 1418.0
 offset_bottom = 582.0
 color = Color(0.6745098, 0.65882355, 0.27450982, 1)
-text = "0"
-
-[connection signal="update_fart_score" from="." to="CanvasLayer/PlayersManager" method="_on_minijuego_max_yago_update_fart_score"]

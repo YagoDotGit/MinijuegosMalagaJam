@@ -4,36 +4,50 @@ class_name GachasPlayer
 
 @onready var sprite: Sprite2D = $Sprite
 @onready var label: Label = $Label
+@onready var timer_farting: Timer = $TimerFarting
+const WAIT_TIME: float = 200.0
+var time_farting: float = 0.0
 
-func initialize() -> void:
-	self.visible = player_playing
-	sprite.modulate = color
-	label.text = text
-
-var player_playing: bool = false:
-	set(is_playing):
-		player_playing = is_playing
-		self.visible = is_playing
-
-var score: int = 0
-
+var is_active: bool
 var initial_color: Color
+
+# SCORE:
+var acumulated_score: float = 0.0
+var score_gain: float = 3.0
+var score: int = 0:
+	set(new_score):
+		score = new_score
+		if label: label.text = str(new_score)
+
 @export var color: Color:
 	set(new_color):
 		initial_color = new_color
 		color = new_color
 		if sprite: sprite.modulate = color
 
-@export var text: String = "0":
-	set(new_text):
-		text = new_text
-		if label: label.text = text
+func initialize(is_player_active: bool) -> void:
+	is_active = is_player_active
+	self.visible = is_player_active
+	sprite.modulate = color
+	label.text = "0"
 
-func farting() -> void:
+func start_farting() -> void:
+	print("Start farting")
+	timer_farting.start(WAIT_TIME)
 	sprite.modulate = Color(
 						initial_color.r / 2,
 						initial_color.g / 2, 
 						initial_color.b / 2)
 
+func farting(delta: float) -> void:
+	acumulated_score += delta * score_gain
+
 func no_more_farting() -> void:
-	sprite.modulate = initial_color
+	score += int(acumulated_score * score_gain)
+	acumulated_score = 0.0
+	sprite.modulate = initial_color 
+	print("Te has peio %s segundos" % _time_farting())
+	timer_farting.stop()
+
+func _time_farting() -> float:
+	return 0 if timer_farting.time_left == 0 else WAIT_TIME - timer_farting.time_left
