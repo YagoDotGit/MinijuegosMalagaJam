@@ -43,7 +43,12 @@ func start_farting() -> void:
 						initial_color.g / 2, 
 						initial_color.b / 2)
 
-func farting(delta: float) -> void:
+func farting(delta: float, is_lobster_looking: bool) -> void:
+	if is_lobster_looking:
+		print("cooked")
+		acumulated_score = 0.0
+		no_more_farting()
+		TweenAnimator.ShakeNode2D(self.sprite)
 	acumulated_score += delta * score_gain
 
 func no_more_farting() -> void:
