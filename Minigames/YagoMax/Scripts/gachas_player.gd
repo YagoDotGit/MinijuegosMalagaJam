@@ -9,7 +9,7 @@ var score: int = 0
 @export var color: Color:
 	set(new_color):
 			color = new_color
-			sprite.modulate = color
+			if sprite: sprite.modulate = color
 
 func _ready() -> void:
 	pass

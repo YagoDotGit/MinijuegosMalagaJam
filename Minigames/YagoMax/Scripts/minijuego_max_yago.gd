@@ -9,7 +9,7 @@ var players_fart_score: Array[int] = [0, 0, 0, 0]
 var players_instant_score: Array[int] = [0, 0, 0, 0]
 signal update_fart_score(playerId: int, fart_score: int)
 
-@onready var fart_score_labels: FartScoreLabels = $CanvasLayer/FartScoreLabels
+@onready var fart_score_labels: FartScoreLabels = $CanvasLayer/Players
 
 # Temporal: QUITAR!
 @onready var sprites_list = [$CanvasLayer/FartScoreLabels/Sprite1, $CanvasLayer/FartScoreLabels/Sprite2, $CanvasLayer/FartScoreLabels/Sprite3, $CanvasLayer/FartScoreLabels/Sprite4]
