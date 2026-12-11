@@ -37,7 +37,7 @@ func PlayerButtonPressed() -> void:
 		playerSelected = true
 		var target_scale = Vector2(0.4, 0.4) 
 		buttonSprite.scale = target_scale
-		buttonSprite.modulate = buttonColor 
+		buttonSprite.modulate = buttonColor
 		print("Jugador ",playerId, " ha pulsado el botón en el inicio")
 	else:
 		print("Jugador ",playerId, " ha pulsado el botón en el inicio")
