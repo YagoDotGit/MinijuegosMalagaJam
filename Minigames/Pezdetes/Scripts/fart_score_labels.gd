@@ -5,6 +5,8 @@ extends Control
 
 var is_lobster_looking: bool = false
 
+signal and_the_winer_is(winerId)
+
 func initialize(active_players: Array[int]) -> void:
 	for i in range(players.size()):
 		players[i].initialize(active_players.has(i))
@@ -31,3 +33,18 @@ func _on_lobster_looks() -> void:
 
 func _on_lobster_stops_looking() -> void:
 	is_lobster_looking = false
+
+func decide_winer_id() -> int:
+	var maxId: int = 0
+	var maxs: int = -1
+	var randomized_range: Array = range(players.size())
+	randomized_range.shuffle()
+	for i in randomized_range:
+		if players[i].is_active && players[i].score > maxs:
+			maxs = players[i].score
+			maxId = i
+	return maxId
+
+func _on_pezdetes_minigame_game_ends() -> void:
+	print("Decide winer")
+	and_the_winer_is.emit(decide_winer_id())

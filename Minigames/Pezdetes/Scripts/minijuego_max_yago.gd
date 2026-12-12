@@ -1,19 +1,28 @@
 extends MinigameBase
-class_name MiniMaxiGame
+class_name MinigamePezdetes
 
 var input: Array[bool]
-var is_game_started: bool = false
+var is_game_active: bool = false
 signal game_starts
 
 @onready var players_manager: PlayersManager = $CanvasLayer/PlayersManager
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
+@onready var game_timer: Timer = $GameTimer
+@onready var offset_timer: Timer = $OffsetTimer
+
+@export_range(7.0, 14.0, 0.5) var mini_game_duration: float = 14.0
+signal game_duration(duration: float)
+signal game_ends
+var winer: int = 0
 
 func _ready() -> void:
 	canvas_layer.visible = false
+	game_timer.start(mini_game_duration)
+	game_duration.emit(mini_game_duration)
 
 func OnMinigameStarted() -> void:
 	canvas_layer.visible = true
-	is_game_started = true
+	is_game_active = true
 	InputController.playerButtonReleased.connect(OnPlayerReleased)
 	players_manager.initialize(self.activePlayerIds)
 	game_starts.emit()
@@ -28,7 +37,25 @@ func check_someone_pressed(input: Array[bool]) -> bool:
 	return input[0] || input[1] || input[2] || input[3]
 
 func _process(delta: float) -> void:
-	if !is_game_started: return
+	if !is_game_active: return
 	input = InputController.playerButtonIsBeingPressed
 	if check_someone_pressed(input):
 		players_manager._on_player_input(delta, input)
+
+
+func _on_game_timer_timeout() -> void:
+	is_game_active = false
+	StopMinigame()
+	game_ends.emit()
+	offset_timer.start(1.0)
+
+## Para añadir un segundito para ver los puntos 
+## como han quedado antes de acabar
+func _on_offset_timer_timeout() -> void:
+	canvas_layer.visible = false
+	ScoreManager.AddVictoryToPlayer(winer)
+	TransitionToNextMinigame()
+
+func _on_and_the_winer_is(winerId: Variant) -> void:
+	winer = winerId
+	

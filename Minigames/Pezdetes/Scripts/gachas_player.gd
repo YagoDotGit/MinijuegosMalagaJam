@@ -36,7 +36,6 @@ func initialize(is_player_active: bool) -> void:
 	label.text = "0"
 
 func start_farting() -> void:
-	print("Start farting")
 	timer_farting.start(WAIT_TIME)
 	sprite.modulate = Color(
 						initial_color.r / 2,
@@ -45,7 +44,6 @@ func start_farting() -> void:
 
 func farting(delta: float, is_lobster_looking: bool) -> void:
 	if is_lobster_looking:
-		print("cooked")
 		acumulated_score = 0.0
 		no_more_farting()
 		TweenAnimator.ShakeNode2D(self.sprite)
@@ -55,7 +53,7 @@ func no_more_farting() -> void:
 	score += int(acumulated_score * score_gain)
 	acumulated_score = 0.0
 	sprite.modulate = initial_color 
-	print("Te has peio %s segundos" % _time_farting())
+	#print("Te has peio %s segundos" % _time_farting())
 	timer_farting.stop()
 
 func _time_farting() -> float:

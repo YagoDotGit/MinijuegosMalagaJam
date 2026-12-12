@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dc5bcxkv13s8t"]
 
-[ext_resource type="Script" uid="uid://b0d0dba0wcj64" path="res://Minigames/YagoMax/Scenes/lobster.gd" id="1_ld3r0"]
-[ext_resource type="Texture2D" uid="uid://c7vfo2tnp6pfv" path="res://Minigames/YagoMax/Sprites/blueLobster.png" id="1_w2n6t"]
-[ext_resource type="Texture2D" uid="uid://b2byyw15hbc0j" path="res://Minigames/YagoMax/Sprites/blueLobsterback.png" id="3_pcfgn"]
+[ext_resource type="Script" uid="uid://b0d0dba0wcj64" path="res://Minigames/Pezdetes/Scenes/lobster.gd" id="1_ld3r0"]
+[ext_resource type="Texture2D" uid="uid://c7vfo2tnp6pfv" path="res://Minigames/Pezdetes/Sprites/blueLobster.png" id="1_w2n6t"]
+[ext_resource type="Texture2D" uid="uid://b2byyw15hbc0j" path="res://Minigames/Pezdetes/Sprites/blueLobsterback.png" id="3_pcfgn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_28bmm"]
 atlas = ExtResource("1_w2n6t")

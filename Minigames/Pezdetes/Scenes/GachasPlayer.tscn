@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://crbsj1ulf4gkx"]
 
-[ext_resource type="Script" uid="uid://bqsm7fu3xd3gt" path="res://Minigames/YagoMax/Scripts/gachas_player.gd" id="1_8jswk"]
+[ext_resource type="Script" uid="uid://bqsm7fu3xd3gt" path="res://Minigames/Pezdetes/Scripts/gachas_player.gd" id="1_8jswk"]
 [ext_resource type="Texture2D" uid="uid://cpdei0c4gficn" path="res://Sprites/GenericButton.png" id="2_aec2o"]
 
 [node name="GachasPlayer" type="Control" unique_id=1754842317]

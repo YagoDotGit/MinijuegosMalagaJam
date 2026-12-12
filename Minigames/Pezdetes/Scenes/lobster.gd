@@ -34,3 +34,7 @@ func _on_not_looking_timer_timeout() -> void:
 
 func _on_timer_looking_front_timeout() -> void:
 	look_back()
+
+func _on_game_duration(duration: float) -> void:
+	timer_random_range.x = duration / 5
+	timer_random_range.y = duration / 2
