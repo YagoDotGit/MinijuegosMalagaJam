@@ -9,7 +9,7 @@ anchors_preset = 0
 script = ExtResource("1_8jswk")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=318338853]
-modulate = Color(0.8156863, 0.28235295, 0.3372549, 1)
+modulate = Color(0, 0, 0, 1)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("2_aec2o")
 
@@ -20,7 +20,18 @@ offset_top = -126.0
 offset_right = 69.0
 offset_bottom = 23.0
 theme_override_font_sizes/font_size = 37
-text = "asd"
+text = "0"
+horizontal_alignment = 1
+
+[node name="LabelMultiplier" type="Label" parent="." unique_id=1233333751]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -173.0
+offset_right = 141.0
+offset_bottom = -24.0
+rotation = 0.2635447
+theme_override_font_sizes/font_size = 30
+text = "x1.0"
 horizontal_alignment = 1
 
 [node name="TimerFarting" type="Timer" parent="." unique_id=1432174506]

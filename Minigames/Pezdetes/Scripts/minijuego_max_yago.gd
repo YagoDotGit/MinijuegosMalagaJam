@@ -42,7 +42,6 @@ func _process(delta: float) -> void:
 	if check_someone_pressed(input):
 		players_manager._on_player_input(delta, input)
 
-
 func _on_game_timer_timeout() -> void:
 	is_game_active = false
 	StopMinigame()

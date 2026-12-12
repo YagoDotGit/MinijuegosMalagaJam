@@ -46,5 +46,7 @@ func decide_winer_id() -> int:
 	return maxId
 
 func _on_pezdetes_minigame_game_ends() -> void:
+	for player in players:
+		player.no_more_farting()
 	print("Decide winer")
 	and_the_winer_is.emit(decide_winer_id())

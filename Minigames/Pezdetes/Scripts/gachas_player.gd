@@ -2,6 +2,8 @@
 extends Control
 class_name GachasPlayer
 
+@onready var label_multiplier: Label = $LabelMultiplier
+@onready var label_multiplier_text_size: int = label_multiplier.get_theme_font_size("font_size")
 @onready var sprite: Sprite2D = $Sprite
 @onready var label: Label = $Label
 @onready var timer_farting: Timer = $TimerFarting
@@ -13,11 +15,21 @@ var initial_color: Color
 
 # SCORE:
 var acumulated_score: float = 0.0
-var score_gain: float = 3.0
+var score_gain: float = 6.0
 var score: int = 0:
 	set(new_score):
 		score = new_score
 		if label: label.text = str(new_score)
+
+# Farting levels
+const SCORE_MULTIPLIERS: Array = [1.0, 1.5, 2.0, 4.444]
+const MULTIPLIERS_JUMP_SECONDS: Array = [1.0, 2.0, 3.0, 999.9]
+var multiplayer_index: int = 0:
+	set(new_index):
+		multiplayer_index = new_index
+		if label_multiplier:
+			label_multiplier.text = "x" + str(SCORE_MULTIPLIERS[multiplayer_index])
+			label_multiplier.add_theme_font_size_override("font_size", label_multiplier_text_size + SCORE_MULTIPLIERS[multiplayer_index])
 
 @export var color: Color:
 	set(new_color):
@@ -47,11 +59,15 @@ func farting(delta: float, is_lobster_looking: bool) -> void:
 		acumulated_score = 0.0
 		no_more_farting()
 		TweenAnimator.ShakeNode2D(self.sprite)
+		return
 	acumulated_score += delta * score_gain
+	if _time_farting() > MULTIPLIERS_JUMP_SECONDS[multiplayer_index]:
+		multiplayer_index += 1
 
 func no_more_farting() -> void:
-	score += int(acumulated_score * score_gain)
+	score += int(acumulated_score * SCORE_MULTIPLIERS[multiplayer_index])
 	acumulated_score = 0.0
+	multiplayer_index = 0
 	sprite.modulate = initial_color 
 	#print("Te has peio %s segundos" % _time_farting())
 	timer_farting.stop()
